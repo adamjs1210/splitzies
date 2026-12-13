@@ -1,0 +1,11 @@
+services:
+  splitzies:
+    build: .
+    container_name: splitzies
+    ports:
+      - "${PORT:-8085}:8000"
+    volumes:
+      - ./data:/data
+    environment:
+      - DB_PATH=/data/splitzies.db
+    restart: unless-stopped

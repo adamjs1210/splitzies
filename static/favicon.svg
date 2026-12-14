@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="50%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#312E81" />
+    </linearGradient>
+    <linearGradient id="bill-grad-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="bill-grad-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1E1B4B" flood-opacity="0.45" />
+    </filter>
+    <!-- Diagonal cut clip paths (slight offset gap along y = 512 - x) -->
+    <clipPath id="clip-top-left">
+      <polygon points="0,0 512,0 0,512" />
+    </clipPath>
+    <clipPath id="clip-bottom-right">
+      <polygon points="512,0 512,512 0,512" />
+    </clipPath>
+  </defs>
+
+  <!-- App Icon Squircle Background -->
+  <rect width="512" height="512" rx="112" ry="112" fill="url(#bg-grad)" />
+
+  <!-- Subtle radial highlight -->
+  <circle cx="170" cy="150" r="220" fill="#818CF8" opacity="0.16" />
+
+  <!-- Top-Left Half of Split Banknote (shifted slightly up-left) -->
+  <g clip-path="url(#clip-top-left)" filter="url(#soft-shadow)">
+    <g transform="translate(-11, -11)">
+      <rect x="76" y="148" width="360" height="216" rx="24" fill="url(#bill-grad-left)" />
+      <rect x="94" y="166" width="324" height="180" rx="14" fill="none" stroke="#A7F3D0" stroke-width="6" opacity="0.75" />
+      <circle cx="256" cy="256" r="54" fill="#047857" opacity="0.35" />
+      <text x="256" y="279" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', sans-serif" font-size="72" font-weight="800" fill="#ECFDF5">$</text>
+    </g>
+  </g>
+
+  <!-- Bottom-Right Half of Split Banknote (shifted slightly down-right) -->
+  <g clip-path="url(#clip-bottom-right)" filter="url(#soft-shadow)">
+    <g transform="translate(11, 11)">
+      <rect x="76" y="148" width="360" height="216" rx="24" fill="url(#bill-grad-right)" />
+      <rect x="94" y="166" width="324" height="180" rx="14" fill="none" stroke="#6EE7B7" stroke-width="6" opacity="0.7" />
+      <circle cx="256" cy="256" r="54" fill="#064E3B" opacity="0.35" />
+      <text x="256" y="279" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Segoe UI', sans-serif" font-size="72" font-weight="800" fill="#D1FAE5">$</text>
+    </g>
+  </g>
+
+  <!-- Sword Slicing Diagonally (bottom-left hilt to top-right tip) -->
+  <g filter="url(#soft-shadow)">
+    <!-- Blade: upper-left bright facet -->
+    <polygon points="154,328 408,74 448,64 174,348" fill="#F8FAFC" />
+    <!-- Blade: lower-right steel facet -->
+    <polygon points="174,348 448,64 438,104 184,358" fill="#CBD5E1" />
+    <!-- Blade center fuller / gleam -->
+    <line x1="186" y1="326" x2="398" y2="114" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+
+    <!-- Crossguard (gold) -->
+    <polygon points="116,296 216,396 200,412 100,312" fill="url(#gold-grad)" stroke="#78350F" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- Grip (dark indigo/leather) -->
+    <polygon points="134,348 164,378 112,430 82,400" fill="#1E1B4B" />
+    <!-- Grip wrap lines -->
+    <line x1="120" y1="362" x2="150" y2="392" stroke="#6366F1" stroke-width="5" stroke-linecap="round" />
+    <line x1="103" y1="379" x2="133" y2="409" stroke="#6366F1" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Pommel (gold) -->
+    <circle cx="88" cy="424" r="22" fill="url(#gold-grad)" stroke="#78350F" stroke-width="2" />
+    <circle cx="84" cy="420" r="8" fill="#FEF3C7" opacity="0.7" />
+  </g>
+</svg>

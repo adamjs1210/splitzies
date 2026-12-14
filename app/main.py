@@ -213,6 +213,16 @@ def serve_index():
     return FileResponse(os.path.join(STATIC_DIR, "index.html"))
 
 
+@app.get("/favicon.ico", include_in_schema=False)
+def serve_favicon():
+    return FileResponse(os.path.join(STATIC_DIR, "favicon.ico"))
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+def serve_apple_touch_icon():
+    return FileResponse(os.path.join(STATIC_DIR, "apple-touch-icon.png"))
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "currencies": list(SUPPORTED_CURRENCIES)}

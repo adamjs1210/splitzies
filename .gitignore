@@ -3,6 +3,7 @@
 *.sqlite
 *.sqlite3
 data/
+tailscale/state/
 
 # Secrets & environment files
 .env

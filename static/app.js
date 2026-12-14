@@ -249,7 +249,10 @@ function renderEventsView() {
   return `
     <div class="top-bar">
       <div class="top-bar-row">
-        <h1 class="top-title">Splitzies</h1>
+        <h1 class="top-title brand-lockup">
+          <img class="brand-logo" src="/static/favicon.svg" alt="" />
+          <span>Splitzies</span>
+        </h1>
         <div style="display:flex; align-items:center; gap:8px;">
           <button class="icon-btn" onclick="toggleTheme()" title="Toggle Dark Theme">${getTheme() === "dark" ? "☀️" : "🌙"}</button>
           <button class="icon-btn" onclick="openPeopleDirectoryModal()">👥 People</button>
